@@ -1,0 +1,358 @@
+:root {
+    --primary: #4175e7;
+    --primary-hover: #000000;
+    --bg: #063659;
+    --card: #ddd8ce;
+    --text: #000000;
+    --muted: #000000;
+    --danger: #ef4444;
+    --success: #16a34a;
+    --radius: 12px;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Container utama */
+.app {
+    width: 100%;
+    max-width: 900px;
+    padding: 32px;
+    margin-top: 40px;
+}
+
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: black(--primary);
+}
+
+header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 4px 0 0;
+}
+
+#userBadge {
+    background: var(--primary);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+
+/* Card */
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+    animation: fadeIn 0.3s ease;
+    width: 700px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+/* Buttons */
+.btn {
+    background: var(--primary);
+    color: rgb(255, 255, 255);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+}
+
+.btn.ghost {
+    background: transparent;
+    border: 1px solid var(--muted);
+    color: var(--muted);
+}
+
+.btn.ghost:hover {
+    background: #f1f5f9;
+}
+
+/* Form */
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+input,
+select {
+    padding: 10px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    width: 100%;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+/* Texts */
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.error {
+    color: var(--danger);
+    font-size: 14px;
+    display: none;
+    margin-top: 8px;
+}
+
+/* Film list */
+.films {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.film {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 10px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.film:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+}
+
+.film img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.film h3 {
+    font-size: 16px;
+    margin: 10px 0 6px;
+}
+
+/* Kursi */
+.screen {
+    text-align: center;
+    padding: 10px;
+    background: #e2e8f0;
+    color: var(--muted);
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.seats {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+    justify-content: center;
+}
+
+.seat {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    font-weight: 500;
+    transition: all 0.15s ease;
+}
+
+.seat:hover {
+    background: #e0e7ff;
+}
+
+.seat.selected {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary-hover);
+}
+
+.seat.taken {
+    background: #cbd5e1;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* ---------------------------------- TAMBAHAN UNTUK PRINT TIKET --------------------------------- */
+.ticket-layout {
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius);
+    background: #fff;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.ticket-header {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed #94a3b8;
+}
+
+.ticket-header img {
+    width: 100px;
+    height: 150px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.ticket-header-info h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    color: var(--text);
+}
+
+.ticket-header-info p {
+    margin: 4px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.muted-label {
+    font-size: 13px;
+    color: var(--muted);
+    display: block;
+}
+
+.ticket-booking-details {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    padding: 16px 0;
+    border-bottom: 1px dashed #94a3b8;
+}
+
+.ticket-booking-details>div {
+    flex: 1;
+}
+
+.ticket-booking-details strong {
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.ticket-payment-details {
+    padding: 16px 0;
+}
+
+.ticket-payment-details p {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.ticket-payment-details p.total {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.ticket-payment-details p.total strong {
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.ticket-payment-details hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 12px 0;
+}
+
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #screen-print-ticket,
+    #screen-print-ticket * {
+        visibility: visible;
+    }
+
+    #screen-print-ticket {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    #printTicket,
+    #orderAgain {
+        display: none;
+    }
+}
+
+/* ---------------------------------- TAMBAHAN UNTUK PRINT TIKET --------------------------------- */

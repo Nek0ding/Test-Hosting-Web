@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aplikasi Pemesanan Tiket - Frontend</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="app">
+        <header>
+            <div>
+                <h1>CGU — Pemesanan Tiket</h1>
+                <p class="muted">Frontend demo — login → pilih film → pilih kursi → bayar → cetak</p>
+            </div>
+            <div id="userBadge" class="muted">Belum login</div>
+        </header>
+
+        <!-- Login -->
+        <section id="screen-login" class="card">
+            <h2>Login / Registrasi</h2>
+            <div class="form-row">
+                <input id="inp-username" placeholder="Username" />
+                <input id="inp-password" type="password" placeholder="Password" />
+            </div>
+            <div style="display:flex;gap:8px">
+                <button class="btn" id="btn-login">Login</button>
+                <button class="btn ghost" id="btn-guest">Masuk sebagai Guest</button>
+            </div>
+            <p class="muted note">Password demo: <b>123</b></p>
+            <div id="login-error" class="error">Login gagal — username atau password salah.</div>
+        </section>
+
+        <!-- Film -->
+        <section id="screen-films" class="card hidden">
+            <h2>Pilih Film</h2>
+            <div class="films" id="filmsContainer"></div>
+        </section>
+
+        <!-- Kursi -->
+        <section id="screen-seats" class="card hidden">
+            <h2>Pilih Kursi — <span id="movie-title"></span></h2>
+            <div class="screen">LAYAR</div>
+            <div class="seats" id="seatsGrid"></div>
+            <div class="summary">
+                <div>Terpilih: <span id="selectedSeats">-</span></div>
+                <button class="btn" id="toPayment">Lanjut ke Pembayaran</button>
+            </div>
+            <div id="seat-error" class="error"></div>
+        </section>
+
+        <!-- Pembayaran -->
+        <section id="screen-payment" class="card hidden">
+            <h2>Pembayaran</h2>
+            <p>Film: <strong id="pay-film"></strong></p>
+            <p>Kursi: <strong id="pay-seats"></strong></p>
+            <p>Total: <strong id="pay-total"></strong></p>
+            <select id="pay-method">
+                <option>Virtual Account</option>
+                <option>QRIS</option>
+                <option>Kartu Kredit</option>
+            </select>
+            <button class="btn" id="doPay">Bayar Sekarang</button>
+            <div id="pay-status" class="muted"></div>
+        </section>
+
+        <!--Ringkasan Tiket -->
+        <section id="screen-ticket" class="card hidden">
+            <h2>Ringkasan Tiket</h2>
+            <p>Film: <strong id="ticketMovieTitle"></strong></p>
+            <p>User: <strong id="ticketUser"></strong></p>
+            <p>Kursi: <strong id="ticketSeats"></strong></p>
+            <p>Total: <strong id="ticketPrice"></strong></p>
+            <p>Waktu: <strong id="ticketTime"></strong></p>
+            <button class="btn" id="printTicket">Cetak Tiket</button>
+            <button class="btn ghost" id="orderAgain">Pesan Lagi</button>
+        </section>
+
+        <!-------------------------------------------- TAMBAHAN UNTUK PRINT TIKET --------------------------------------------------------------- -->
+        <!-- Print Tiket -->
+        <section id="screen-print-ticket" class="card hidden">
+            <div class="ticket-layout">
+                <div class="ticket-header">
+                    <img id="ticket-poster" src="" alt="Movie Poster" />
+                    <div class="ticket-header-info">
+                        <h3 id="ticket-title">Judul Film</h3>
+                    </div>
+                </div>
+
+                <div class="ticket-booking-details">
+                    <div>
+                        <span class="muted-label">Jumlah Tiket</span>
+                        <strong id="ticket-count"></strong>
+                    </div>
+                    <div>
+                        <span class="muted-label">Kursi</span>
+                        <strong id="ticket-seats"></strong>
+                    </div>
+                </div>
+
+                <div class="ticket-payment-details">
+                    <hr>
+                    <p>
+                        <span>HARGA TIKET</span>
+                        <strong><span id="ticket-price"></span> x <span id="ticket-count-2"></span></strong>
+                    </p>
+                    <p>
+                        <span>METODE PEMBAYARAN</span>
+                        <strong id="ticket-payment-method"></strong>
+                    </p>
+                    <hr>
+                    <p class="total">
+                        <span>TOTAL PEMBAYARAN</span>
+                        <strong id="ticket-total"></strong>
+                    </p>
+                </div>
+            </div>
+            <button class="btn" id="orderLagi" style="margin-top: 20px;">Pesan Lagi</button>
+        </section>
+        <!-------------------------------------------- TAMBAHAN UNTUK PRINT TIKET --------------------------------------------------------------- -->
+
+        <footer>MADE BY KELOMPOK 1</footer>
+
+        <script src="script.js"></script>
+</body>
+
+</html>
